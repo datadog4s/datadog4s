@@ -1,7 +1,7 @@
 queue_rules:
   - name: default
     merge_conditions:
-      - status-success=build (17, 2.12.10)
+      - check-success=build (17, 2.12.10)
 
 pull_request_rules:
   - name: assign and label scala-steward's PRs
@@ -16,7 +16,7 @@ pull_request_rules:
     conditions:
       - base~=master|series/cats-effect2
       - author=scala-steward
-      - status-success=build (17, 2.12.10)
+      - check-success=build (17, 2.12.10)
       - body~=labels:.*semver-spec-patch.*
     actions:
       review:
@@ -25,7 +25,7 @@ pull_request_rules:
     conditions:
       - base~=master|series/cats-effect2
       - "#changes-requested-reviews-by=0"
-      - status-success=build (17, 2.12.10)
+      - check-success=build (17, 2.12.10)
     actions:
       merge:
         method: squash
